@@ -32,9 +32,9 @@
 | **19. Temperature validation works** | **PASS** | `temp_c > 75.0` rejected with HTTP 422 in Pydantic schema. |
 | **20. Sunshine validation works** | **PASS** | `sunshine_hours < 1.0` rejected with HTTP 422 in Pydantic schema. |
 | **21. Dockerfile follows requirements** | **PASS** | `python:3.12-slim`, requirements installed first, Uvicorn on 0.0.0.0:8000. |
-| **22. Docker image name specified** | **PASS** | `mp158-api:1.0` specified with exact build/run commands documented. |
+| **22. Docker image name specified** | **PASS** | `mp158-api:1.0` specified with exact build/run commands documented. Docker Desktop daemon startup required to run container locally. |
 | **23. GitHub Actions workflow configured** | **PASS** | `.github/workflows/ci.yml` starts with `on:`, runs pytest on push. |
-| **24. Actual GitHub Actions run is green** | **PENDING** | Requires user push to remote GitHub repository. Local pytest passes 100%. |
+| **24. Actual GitHub Actions run is green** | **PENDING** | Requires user push to remote GitHub repository. Local pytest passes 100% (17/17 tests). |
 | **25. Kubernetes Deployment name correct** | **PASS** | `name: mp158-api` configured in `k8s/deployment.yaml`. |
 | **26. Kubernetes Service name correct** | **PASS** | `name: mp158-svc` configured in `k8s/service.yaml`. |
 | **27. Two replicas configured** | **PASS** | `replicas: 2` specified in `k8s/deployment.yaml`. |
