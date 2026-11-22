@@ -1,0 +1,53 @@
+group_id: G177
+problem_id: MP158
+data_issues:
+  leaking_column:
+    present: false
+    column: null
+  unit_mixup:
+    present: true
+    column: sunshine_hours
+    group_value: Old City
+    factor: 60.0
+  sentinel_value:
+    present: true
+    column: dust_days
+    value: 9999
+    count: 36
+  duplicate_rows:
+    present: true
+    count: 31
+  stuck_sensor:
+    present: false
+    column: null
+    start_date: null
+    end_date: null
+  target_typos:
+    present: false
+    count: null
+  spelling_variants:
+    present: true
+    column: roof_type
+    true_levels: 3
+tracking:
+  experiment_name: MP158_Rooftop_Solar_Energy
+  best_run_id: 0095b5beb1ba4b60bd80cdfa8b040799
+  registered_model_name: MP158_Rooftop_Solar
+  champion_version: 2
+monitoring:
+  psi:
+    panel_area_m2: 0.0694
+    sunshine_hours: 0.0475
+    temp_c: 4.5697
+    dust_days: 0.0309
+    panel_age_yr: 0.0393
+    cloud_cover_pct: 0.0353
+  most_drifted_feature: temp_c
+  mae_by_group:
+    Industrial: 2.6008
+    New Colony: 2.6578
+    Old City: 5.9927
+  worst_served_group: Old City
+  mae_v1_on_check: 3.3004
+  mae_v2_on_check: 2.8351
+  decision: promote

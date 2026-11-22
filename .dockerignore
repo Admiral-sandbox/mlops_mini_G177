@@ -1,0 +1,36 @@
+# Git and DVC
+.git
+.gitignore
+.dvc
+.dvcignore
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Raw and local datasets
+data/raw/*.csv
+data/processed/
+
+# MLflow tracking local artifacts and database
+mlruns/
+mlartifacts/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Documentation and temporary files
+*.log
+scratch/

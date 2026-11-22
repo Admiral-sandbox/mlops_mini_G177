@@ -1,0 +1,17 @@
+{
+  "psi": {
+    "panel_area_m2": 0.0694,
+    "sunshine_hours": 0.0475,
+    "temp_c": 4.5697,
+    "dust_days": 0.0309,
+    "panel_age_yr": 0.0393,
+    "cloud_cover_pct": 0.0353
+  },
+  "most_drifted_feature": "temp_c",
+  "mae_by_group": {
+    "Industrial": 2.6008,
+    "New Colony": 2.6578,
+    "Old City": 5.9927
+  },
+  "worst_served_group": "Old City"
+}
