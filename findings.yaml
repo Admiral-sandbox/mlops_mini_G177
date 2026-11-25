@@ -33,21 +33,4 @@ tracking:
   experiment_name: MP158_Rooftop_Solar_Energy
   best_run_id: 0095b5beb1ba4b60bd80cdfa8b040799
   registered_model_name: MP158_Rooftop_Solar
-  champion_version: 2
-monitoring:
-  psi:
-    panel_area_m2: 0.0694
-    sunshine_hours: 0.0475
-    temp_c: 4.5697
-    dust_days: 0.0309
-    panel_age_yr: 0.0393
-    cloud_cover_pct: 0.0353
-  most_drifted_feature: temp_c
-  mae_by_group:
-    Industrial: 2.6008
-    New Colony: 2.6578
-    Old City: 5.9927
-  worst_served_group: Old City
-  mae_v1_on_check: 3.3004
-  mae_v2_on_check: 2.8351
-  decision: promote
+  champion_version: 1
