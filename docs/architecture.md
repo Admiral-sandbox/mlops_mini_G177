@@ -8,12 +8,12 @@
 
 ## 1. Architectural Overview
 
-The MP158 MLOps platform is designed around 4 interconnected tiers:
+The MP158 MLOps platform is designed around four interconnected tiers:
 
-1. **Data Ingestion, Versioning & Quality Verification Tier**
-2. **Experimentation, Pipeline Training & Registry Tier**
-3. **Containerized Real-Time Inference & Orchestration Tier**
-4. **Drift Observability & Automated Retraining Feedback Tier**
+1. **Ingestion & DVC** — source telemetry is versioned and quality-checked before training.
+2. **Features & MLflow Registry** — feature engineering, experimentation, and the champion-model registry are managed together.
+3. **FastAPI, Docker & Kubernetes Serving** — the prediction API runs in a container and is served by two Kubernetes replicas behind a Service.
+4. **Drift Monitoring & Retraining Feedback Loop** — production data is evaluated for drift and feeds the controlled retraining decision.
 
 ```
 [Raw Telemetry] -> [DVC Version Control] -> [Validation: 7 Checks] -> [Clean Pipeline]

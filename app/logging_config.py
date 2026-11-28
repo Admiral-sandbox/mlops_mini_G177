@@ -12,14 +12,18 @@ class JSONFormatter(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         if isinstance(record.msg, dict):
-            log_data = record.msg
+            # Copy the event so formatting cannot mutate the caller's payload.
+            log_data = dict(record.msg)
         else:
             log_data = {
                 "message": record.getMessage(),
                 "level": record.levelname,
                 "name": record.name,
             }
-        return json.dumps(log_data)
+        # ``json.dumps`` escapes embedded newlines, preserving one event per
+        # stdout line. Compact separators keep the stream efficient for
+        # Kubernetes log collectors.
+        return json.dumps(log_data, default=str, ensure_ascii=False, separators=(",", ":"))
 
 
 def setup_json_logging() -> logging.Logger:
@@ -32,7 +36,7 @@ def setup_json_logging() -> logging.Logger:
     if logger.hasHandlers():
         logger.handlers.clear()
 
-    handler = logging.StreamHandler(sys.stdout)
+    handler = logging.StreamHandler(stream=sys.stdout)
     handler.setFormatter(JSONFormatter())
     logger.addHandler(handler)
 
